@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remix: GlassCut Extract</title>
+    <meta name="description" content="Extract glass cutting specifications from images and PDFs using AI." />
+    <meta property="og:title" content="Remix: GlassCut Extract" />
+    <meta property="og:description" content="Extract glass cutting specifications from images and PDFs using AI." />
+    <meta name="theme-color" content="#111315" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="GlassCut" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <script>
+      // Filter out expected iframe HMR WebSocket disconnect warnings (HMR is disabled in preview)
+      (function() {
+        var origError = console.error;
+        console.error = function() {
+          var args = Array.prototype.slice.call(arguments);
+          var text = args.map(function(a) { return String(a && a.message ? a.message : a); }).join(' ');
+          if (text.indexOf('WebSocket closed without opened') !== -1) {
+            return;
+          }
+          return origError.apply(console, arguments);
+        };
+        window.addEventListener('error', function(e) {
+          if (e.message && e.message.indexOf('WebSocket closed without opened') !== -1) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function(e) {
+          var reasonStr = String(e.reason && e.reason.message ? e.reason.message : e.reason);
+          if (reasonStr.indexOf('WebSocket closed without opened') !== -1) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

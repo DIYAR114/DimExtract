@@ -1,0 +1,6 @@
+{
+  "name": "Remix: GlassCut Extract",
+  "description": "Extract glass cutting specifications from images and PDFs using AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

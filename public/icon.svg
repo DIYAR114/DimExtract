@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#111315" />
+  <!-- Outer precision glass sheet frame -->
+  <rect x="96" y="96" width="320" height="320" rx="20" fill="none" stroke="#FFFFFF" stroke-width="22" />
+  <!-- Internal glass cut lines -->
+  <line x1="96" y1="268" x2="416" y2="268" stroke="#FFFFFF" stroke-width="16" />
+  <line x1="284" y1="96" x2="284" y2="416" stroke="#FFFFFF" stroke-width="16" />
+  <!-- Subtle glass sheen accents -->
+  <line x1="138" y1="142" x2="196" y2="200" stroke="#9CA3AF" stroke-width="14" stroke-linecap="round" />
+  <line x1="138" y1="184" x2="168" y2="214" stroke="#9CA3AF" stroke-width="14" stroke-linecap="round" />
+  <!-- Highlighted active cut pane accent -->
+  <rect x="308" y="292" width="84" height="100" rx="6" fill="#10B981" />
+</svg>
